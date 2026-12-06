@@ -52,7 +52,7 @@ Always check the exact checkpoint and the adapter separately. A permissive LoRA 
 ## Decision record
 
 - Keep **SD 1.5 + pixel LoRA** as the verified baseline.
-- Make **FLUX.2 klein 4B** the first modern commercial-safe verification target (M2).
+- Make **FLUX.2 klein 4B** the first modern commercial-safe verification target (M2). The [pixel-LoRA review](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/blob/main/docs/14-flux2-pixel-lora-candidates.md) keeps the adapter unregistered until its training-data and attribution claims are reconciled.
 - Add **true grid recovery** as the quality-critical stage (M3).
 - Add **Wan 2.2** as an opt-in motion route, not a replacement for pose transfer (M4).
 - Replace shipping **MusicGen** with a commercial-safe provider (M5).
