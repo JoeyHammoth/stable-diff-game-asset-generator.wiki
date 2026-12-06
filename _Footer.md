@@ -1,0 +1,1 @@
+Stable Diff Game Asset Generator - MIT licensed - [Docs](https://joeyhammoth.github.io/stable-diff-game-asset-generator/) - [Report a vulnerability](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/security/advisories/new)
