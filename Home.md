@@ -18,6 +18,7 @@ The **verified generation baseline remains SD 1.5 + a pixel-art LoRA**. Modern m
 - **[Licensing](Licensing)** — how the register works and which components are restricted.
 - **[Operations](Operations)** — local checks, GPU runs, releases, and Pages.
 - **[Contributing](Contributing)** — branch, test, and review expectations.
+- **[Tiled and LDtk handoff](https://joeyhammoth.github.io/stable-diff-game-asset-generator/15-tiled-and-ldtk-handoff/)** — assemble a pack in either editor, build parallax layers, and hand textures to Material Maker.
 
 ## Quick start
 
@@ -36,7 +37,7 @@ Build the documentation with `pip install -r requirements-docs.txt && mkdocs bui
 - Palette snapping, alpha checks, sprite-sheet assembly, audio synthesis, and pack manifests.
 - A 24-component model/licence register validated against a schema, evidence rules, and a review-age policy.
 - Opt-in licence enforcement in `doctor`/`publish` and native `grid_recover` with a sequence consistency gate.
-- 364 GPU-free tests, plus CI across lint, format, types, docs, register checks, CodeQL, and dependency review.
+- 368 GPU-free tests, plus CI across lint, format, types, docs, register checks, CodeQL, and dependency review.
 - A [primary-source review of FLUX.2 pixel-LoRA candidates](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/blob/main/docs/14-flux2-pixel-lora-candidates.md); no adapter is registered until its training-data and attribution position is resolved.
 - A [non-distilled FLUX.2 klein base 4B profile](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/tree/main/profiles/flux2-klein-base-4b)
   for the adapters trained on that checkpoint; it is a candidate under test with no live artifact either.
