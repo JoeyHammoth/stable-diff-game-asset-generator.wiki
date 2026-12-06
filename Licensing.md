@@ -16,22 +16,40 @@ The generated catalogue is [docs/09](https://github.com/JoeyHammoth/stable-diff-
 ## Commands
 
 ```bash
-python tools/model_register.py check
+python tools/model_register.py check --docs docs/09-model-register.md --max-age-days 90
 python tools/model_register.py render
 ```
 
-`check` validates the schema, required evidence, and cap consistency. `render` regenerates the catalogue and fails if it would change the committed page unexpectedly.
+`check` validates the schema, required source/evidence, cap consistency, the generated page, and the review age. `render` regenerates the catalogue; commit the result. Pull requests use a 90-day window.
+
+## Runtime policy
+
+`sdga doctor` and `sdga publish` enforce the register only when the project opts in:
+
+```toml
+[licensing]
+register = "model-register.yaml"
+mode = "commercial"       # or prototype
+revenue_usd = 0
+[licensing.aliases]
+"sd_v1-5.safetensors" = "sd-1-5"
+```
+
+Unknown, prohibited, or over-cap components fail before a pack is written. `--prototype` permits restricted weights but marks the pack non-shippable. See [Licensing Enforcement](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/blob/main/docs/11-licensing-enforcement.md) and the runnable [example policy](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/tree/main/examples/licensing).
+
+## Freshness
+
+A monthly scheduled workflow checks a 120-day window. When the register is stale it opens or updates one **Licence register review (stale)** issue with a primary-source checklist for caps, output rights, and training bans. It never edits a licence automatically. See [Register freshness](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/blob/main/docs/11-licensing-enforcement.md#register-freshness).
 
 ## Status classes
 
-| Status | Meaning |
+| Field | Values |
 |---|---|
-| `permissive` | OSI-style licence; commercial use allowed |
-| `commercial-with-cap` | commercial output below a stated revenue threshold |
-| `non-commercial` | weights may not be used for commercial output |
-| `source-available` | code viewable, but not open source |
-| `research-only` | evaluation/research only |
-| `tooling` | used to build assets, not distributed as weights |
+| `model_use` | `allowed`, `prohibited`, `capped`, `research_only`, `source_available` |
+| `output_use` | `allowed`, `prohibited`, `capped`, `unknown` |
+| `training_use` | `allowed`, `prohibited`, `restricted`, `not_applicable`, `unknown` |
+| `evidence` | `primary` (owner source), `secondary` (reputable report), `unverified` (lead) |
+| `status` | `recommended`, `conditional`, `legacy`, `benchmark`, `avoid` |
 
 ## Hard rules
 
@@ -41,7 +59,7 @@ python tools/model_register.py render
 4. **Outputs may not train models where the licence forbids it.** RD Flow 64 is the current example.
 5. **Do not ship MusicGen weights or output.** Code is MIT; weights are CC-BY-NC-4.0.
 6. **Record provenance per asset.** Model, adapter, seed, prompt, and licence facts belong in the run record.
-7. **Re-review before a release.** Licences change; the register carries a review date for this reason.
+7. **Re-review before a release.** The 90-day PR check and 120-day scheduled job force a review; the register carries the date for this reason.
 
 ## Current restrictions to know
 

@@ -6,7 +6,7 @@
 
 ## Status — 6 December 2026
 
-The 2026 modernization is in review on [PR #22](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/pull/22). The repository now has a strict docs site, a machine-readable model/licence register, governance files, GPU-free CI, CodeQL, dependency review, Dependabot, Pages deployment, and a tracked M1–M10 backlog.
+The 2026 modernization landed through [PR #22](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/pull/22) and [PR #33](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/pull/33). The repository now has enforced licence checks, native grid recovery, a strict docs site, a machine-readable model/licence register, governance files, GPU-free CI, CodeQL, dependency review, Dependabot, Pages deployment, and a tracked M1–M10 backlog.
 
 The **verified generation baseline remains SD 1.5 + a pixel-art LoRA**. Modern models are documented as candidates until a live GPU profile passes the same gates and records its evidence.
 
@@ -34,8 +34,9 @@ Build the documentation with `pip install -r requirements-docs.txt && mkdocs bui
 
 - Deterministic offline generation and post-processing in CI.
 - Palette snapping, alpha checks, sprite-sheet assembly, audio synthesis, and pack manifests.
-- A 24-component model/licence register validated against a schema and evidence rules.
-- GPU-free CI across lint, format, types, tests, docs, register checks, CodeQL, and dependency review.
+- A 24-component model/licence register validated against a schema, evidence rules, and a review-age policy.
+- Opt-in licence enforcement in `doctor`/`publish` and native `grid_recover` with a sequence consistency gate.
+- 356 GPU-free tests, plus CI across lint, format, types, docs, register checks, CodeQL, and dependency review.
 - A live GPU smoke workflow that is opt-in and never required by normal CI.
 
 ## What is not claimed
