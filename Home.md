@@ -38,6 +38,8 @@ Build the documentation with `pip install -r requirements-docs.txt && mkdocs bui
 - Opt-in licence enforcement in `doctor`/`publish` and native `grid_recover` with a sequence consistency gate.
 - 364 GPU-free tests, plus CI across lint, format, types, docs, register checks, CodeQL, and dependency review.
 - A [primary-source review of FLUX.2 pixel-LoRA candidates](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/blob/main/docs/14-flux2-pixel-lora-candidates.md); no adapter is registered until its training-data and attribution position is resolved.
+- A [non-distilled FLUX.2 klein base 4B profile](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/tree/main/profiles/flux2-klein-base-4b)
+  for the adapters trained on that checkpoint; it is a candidate under test with no live artifact either.
 - A live GPU smoke workflow that is opt-in and never required by normal CI.
 
 ## What is not claimed
