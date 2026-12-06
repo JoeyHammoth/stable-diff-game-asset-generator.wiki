@@ -39,7 +39,7 @@ Unknown, prohibited, or over-cap components fail before a pack is written. `--pr
 
 ## Freshness
 
-A monthly scheduled workflow checks a 120-day window. When the register is stale it opens or updates one **Licence register review (stale)** issue with a primary-source checklist for caps, output rights, and training bans. It never edits a licence automatically. See [Register freshness](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/blob/main/docs/11-licensing-enforcement.md#register-freshness).
+A monthly scheduled workflow checks a 120-day window. When the register is stale it opens or updates one **Licence register review (stale)** issue, assigned to the repository owner, with a primary-source checklist for caps, output rights, and training bans. It re-assigns an older issue if it lost its owner and never edits a licence automatically. See [Register freshness](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/blob/main/docs/11-licensing-enforcement.md#register-freshness).
 
 ## Status classes
 
