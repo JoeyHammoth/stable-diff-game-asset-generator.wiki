@@ -1,17 +1,24 @@
-## Stable Diff
+## Wiki
 
 - [Home](Home)
-- [Architecture](Architecture)
-- [Pipeline stages](Pipeline-Stages)
-- [2026 landscape](2026-Landscape)
-- [Licensing](Licensing)
-- [Operations](Operations)
-- [Contributing](Contributing)
+- [FAQ](FAQ)
+- [Troubleshooting](Troubleshooting)
+- [Recipes and examples](Recipes-and-Examples)
+- [Glossary](Glossary)
+
+## Canonical docs
+
+- [Getting started](https://joeyhammoth.github.io/stable-diff-game-asset-generator/getting-started/)
+- [Architecture](https://joeyhammoth.github.io/stable-diff-game-asset-generator/01-architecture/)
+- [Domain model](https://joeyhammoth.github.io/stable-diff-game-asset-generator/02-domain-model/)
+- [Pipeline stages](https://joeyhammoth.github.io/stable-diff-game-asset-generator/04-pipeline-stages/)
+- [Testing and operations](https://joeyhammoth.github.io/stable-diff-game-asset-generator/07-testing-and-operations/)
+- [Licensing](https://joeyhammoth.github.io/stable-diff-game-asset-generator/licensing/)
+- [Documentation map](https://joeyhammoth.github.io/stable-diff-game-asset-generator/documentation-map/)
 
 ## Project
 
 - [Documentation site](https://joeyhammoth.github.io/stable-diff-game-asset-generator/)
 - [Source](https://github.com/JoeyHammoth/stable-diff-game-asset-generator)
-- [Issues](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/issues)
 - [Board](https://github.com/users/JoeyHammoth/projects/15)
-- [Releases](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/releases)
+- [Issues](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/issues)

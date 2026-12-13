@@ -1,61 +1,54 @@
-# Stable Diff Game Asset Generator
+<p align="center">
+  <img alt="stable-diff-game-asset-generator: pixel art as a reproducible build output" src="https://raw.githubusercontent.com/JoeyHammoth/stable-diff-game-asset-generator/main/.github/assets/banner-dark.svg" width="100%">
+</p>
 
-**A provenance-first, backend-agnostic 2D game asset pipeline for ComfyUI.** It generates pixel-art sprites, tiles, UI frames, normal maps, retro SFX, and leitmotif-based soundtracks, then gates and packs them with a licence record.
+# stable-diff-game-asset-generator wiki
 
-[Project site](https://joeyhammoth.github.io/stable-diff-game-asset-generator/) · [Source](https://github.com/JoeyHammoth/stable-diff-game-asset-generator) · [Board](https://github.com/users/JoeyHammoth/projects/15) · [Issues](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/issues)
+**A provenance-first, backend-agnostic 2D game asset pipeline for ComfyUI.** It turns declarative
+asset specs into pixel-art sprites, tiles, UI frames, normal maps, retro SFX and leitmotif-based
+soundtracks, then gates and packs them with a licence record.
 
-## Status — 6 December 2026
-
-The 2026 modernization landed through [PR #22](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/pull/22), [PR #33](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/pull/33), [PR #34](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/pull/34), [PR #35](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/pull/35), and [PR #36](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/pull/36). The repository now has enforced licence checks, native grid recovery, a strict docs site, a machine-readable model/licence register, governance files, GPU-free CI, CodeQL, dependency review, Dependabot, Pages deployment, and a tracked M1–M10 backlog.
-
-The **verified generation baseline remains SD 1.5 + a pixel-art LoRA**. Modern models are documented as candidates until a live GPU profile passes the same gates and records its evidence.
+This wiki is the community notice-board: questions, symptoms, recipes and vocabulary. The
+**[documentation site](https://joeyhammoth.github.io/stable-diff-game-asset-generator/)** is
+canonical for architecture, contracts, pipeline stages and operations, and it is versioned with
+the code.
 
 ## Start here
 
-- **[Architecture](Architecture)** — the seams, invariants, and where to extend.
-- **[Pipeline stages](Pipeline-Stages)** — what each stage does and which gate proves it.
-- **[2026 landscape](2026-Landscape)** — what changed, what is commercially safe, and what is still experimental.
-- **[Licensing](Licensing)** — how the register works and which components are restricted.
-- **[Operations](Operations)** — local checks, GPU runs, releases, and Pages.
-- **[Contributing](Contributing)** — branch, test, and review expectations.
-- **[Tiled and LDtk handoff](https://joeyhammoth.github.io/stable-diff-game-asset-generator/15-tiled-and-ldtk-handoff/)** — assemble a pack in either editor, build parallax layers, and hand textures to Material Maker.
+| If you want to… | Read |
+|---|---|
+| install it and produce a pack | [Getting started](https://joeyhammoth.github.io/stable-diff-game-asset-generator/getting-started/) |
+| understand why it is built this way | [Architecture](https://joeyhammoth.github.io/stable-diff-game-asset-generator/01-architecture/) |
+| know what a word means | [Glossary](Glossary) |
+| fix an error | [Troubleshooting](Troubleshooting) |
+| answer a common question | [FAQ](FAQ) |
+| copy a working setup | [Recipes and examples](Recipes-and-Examples) |
+| check what is actually supported | [What is verified](https://joeyhammoth.github.io/stable-diff-game-asset-generator/#what-is-verified-today) |
+| check a model licence | [Model register](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/blob/main/model-register.yaml) |
+| contribute | [CONTRIBUTING.md](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/blob/main/CONTRIBUTING.md) |
 
-## Quick start
+## Status
 
-```bash
-python -m venv .venv
-. .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -e '.[dev]'
-pytest -m "not slow and not gpu"
-```
+The **verified generation baseline is SD 1.5 + a pixel-art LoRA**. Modern models — FLUX.2 klein 4B,
+RD Flow 64, Wan 2.2, Qwen-Image-Edit, Stable Audio 3, ACE-Step — are documented candidates. A
+profile becomes supported when a recipe, a gate, a test and a live evaluation exist, not when it
+appears in a table.
 
-Build the documentation with `pip install -r requirements-docs.txt && mkdocs build --strict`.
+The full GPU-free suite and an end-to-end fake pipeline run in CI. The live ComfyUI smoke and LoRA
+training are opt-in workflows that need a self-hosted GPU runner and real model files.
 
-## What is verified
+## What this wiki does not do
 
-- Deterministic offline generation and post-processing in CI.
-- Palette snapping, alpha checks, sprite-sheet assembly, audio synthesis, and pack manifests.
-- A 24-component model/licence register validated against a schema, evidence rules, and a review-age policy.
-- Opt-in licence enforcement in `doctor`/`publish` and native `grid_recover` with a sequence consistency gate.
-- 368 GPU-free tests, plus CI across lint, format, types, docs, register checks, CodeQL, and dependency review.
-- A [primary-source review of FLUX.2 pixel-LoRA candidates](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/blob/main/docs/14-flux2-pixel-lora-candidates.md); no adapter is registered until its training-data and attribution position is resolved.
-- A [non-distilled FLUX.2 klein base 4B profile](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/tree/main/profiles/flux2-klein-base-4b)
-  for the adapters trained on that checkpoint; it is a candidate under test with no live artifact either.
-- A live GPU smoke workflow that is opt-in and never required by normal CI.
-
-## What is not claimed
-
-- That any single pipeline is "state of the art"; no public benchmark compares these workflows.
-- That FLUX, Krea, Qwen, Wan, RD Flow, or Stable Audio outputs have passed the project gates.
-- That a model name or a licence table alone makes a profile supported.
-- That live GPU results exist for hardware this project has not run on.
+- It does not restate the reference. Pages link to the canonical doc instead of copying it.
+- It does not record release notes; those live in
+  [CHANGELOG.md](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/blob/main/CHANGELOG.md).
+- It does not promise GPU results. Hardware and model claims name the profile and date, or they
+  are marked unverified.
 
 ## Project links
 
-| Resource | Location |
-|---|---|
-| Developer documentation | https://joeyhammoth.github.io/stable-diff-game-asset-generator/ |
-| Research input | [docs/research](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/blob/main/docs/research/open-source-2d-game-asset-pipeline-dec-2026.md) |
-| Model register | [model-register.yaml](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/blob/main/model-register.yaml) |
-| Security policy | [SECURITY.md](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/blob/main/SECURITY.md) |
-| Licence | [MIT](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/blob/main/LICENSE) |
+- [Documentation site](https://joeyhammoth.github.io/stable-diff-game-asset-generator/)
+- [Source](https://github.com/JoeyHammoth/stable-diff-game-asset-generator)
+- [Project board](https://github.com/users/JoeyHammoth/projects/15)
+- [Issues](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/issues)
+- [Releases](https://github.com/JoeyHammoth/stable-diff-game-asset-generator/releases)
